@@ -1,0 +1,13 @@
+task_verifier:
+  ros__parameters:
+    image_topic: /camera/wrist/color/image_raw   # wrist D455 colour stream (640x480 RGB)
+    trigger_topic: verify_task/trigger           # std_msgs/Empty
+    service_name: verify_task                    # std_srvs/Trigger
+    result_topic: verified_result                # std_msgs/Bool (+ /probability Float32)
+    model_path: ""            # "" = model shipped with the package
+    device: auto              # auto | cuda | cpu
+    threshold: 0.5            # P(completed) above this -> completed
+    wait_for_fresh_frame: true  # only use a frame that arrives after the trigger
+    settle_time_sec: 0.0      # extra delay after trigger (e.g. let arm vibration settle)
+    frame_timeout_sec: 2.0
+    save_dir: ""              # e.g. ~/verifier_logs to keep every judged frame

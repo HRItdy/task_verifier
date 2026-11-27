@@ -1,0 +1,20 @@
+{
+  "train_manifest": "frames_ur10_wrist/train_manifest.csv",
+  "out": "checkpoints_ur10_wrist",
+  "epochs": 30,
+  "batch_size": 16,
+  "lr": 0.0001,
+  "image_size": 224,
+  "backbone": "resnet18",
+  "freeze_epochs": 2,
+  "val_frac": 0.15,
+  "num_workers": 2,
+  "seed": 42,
+  "pos_weight": "auto",
+  "cam_cols": [
+    "path_observation_images_wrist"
+  ],
+  "no_pretrained": false,
+  "n_views": 1,
+  "pos_weight_value": 5.3076923076923075
+}

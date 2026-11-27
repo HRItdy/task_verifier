@@ -1,0 +1,7 @@
+# Installed into the workspace venv by install.sh (ROS packages come from /opt/ros).
+# torch build (CUDA version) is chosen by install.sh via TORCH_INDEX_URL.
+torch==2.10.0          # same version the model was trained with
+torchvision==0.25.0
+pillow
+numpy<2                # ROS 2 Humble's Python packages are built against numpy 1.x
+setuptools<70          # newer setuptools break colcon's ament_python builds on Humble
